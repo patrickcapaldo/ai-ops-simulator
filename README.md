@@ -17,7 +17,7 @@ The AI Ops Simulator Tutorials guide you through key aspects of managing AI work
     -   **PyTorch**: Deep learning model training and deployment.
     -   **ONNX**: Model optimization and interoperability.
 - **Simulated Environments**: Practice commands in a safe, mock environment without affecting real systems.
-- **Documentation Integration**: Key commands and concepts are accompanied by embedded documentation quotes for quick reference.
+- **Structured Documentation References**: Key commands and concepts are now linked to a central store of official documentation, including URLs and exact quotes, enabling future verification and updates.
 
 ## Tutorials
 
@@ -29,6 +29,7 @@ To access the tutorials, type `tutorial list` for a list of available tutorials,
 
 - Python 3.x
 - `rich` library
+- `pytest` library
 
 ## Installation & Setup
 
@@ -62,7 +63,17 @@ To start the tutorial simulator, run the `main.py` script:
 python src/main.py
 ```
 
-Once started, you can use the `tutorial` command to explore and begin learning.
+Once started, you can use the `tutorial` command to explore and begin learning. During a tutorial, you can type `docs` to view relevant documentation for the current step.
+
+## Automated Testing
+
+To ensure the quality and correctness of tutorials, an automated testing framework has been implemented. These tests simulate a user progressing through a tutorial, verifying both the internal application state and the console output at each step.
+
+To run the tests:
+
+```bash
+PYTHONPATH=. pytest tests/
+```
 
 ## Help Commands
 
@@ -72,6 +83,7 @@ Once started, you can use the `tutorial` command to explore and begin learning.
 | :---------------------------------------- | :---------------------------------------------------------- |
 | `help`                                    | Displays this help message.                                 |
 | `tutorial [list|show|start <id>]`         | Lists tutorials, shows skills for one, or starts one. This is the main way to learn about different tools. |
+| `docs`                                    | Displays documentation for the current tutorial step.       |
 | `exit`                                    | Quits the application.                                      |
 
 ### Simulated Kubernetes Commands
@@ -122,3 +134,27 @@ Once started, you can use the `tutorial` command to explore and begin learning.
 | Command                                   | Description                                                 |
 | :---------------------------------------- | :---------------------------------------------------------- |
 | `convert-onnx <job_id>`                   | Converts a completed simulated model to ONNX format for optimization. |
+
+## Summary of Recent Work
+
+Over the past day, significant improvements have been made to the AI Ops Simulator Tutorials, focusing on enhancing tutorial quality, robustness, and maintainability:
+
+*   **Comprehensive Tutorial Review & Fixes**:
+    *   All existing Terraform tutorials (`terraform_core.py`, `terraform_advanced.py`, `terraform_real_world.py`), Kubeflow (`kubeflow.py`), Kubernetes (`kubernetes.py`), ONNX (`onnx.py`), JAX (`jax.py`), CUDA (`cuda.py`), and Prometheus (`prometheus.py`) tutorials were thoroughly reviewed.
+    *   Numerous bugs were identified and fixed across command handlers (`kubeflow_commands.py`, `tutorial_commands.py`, `pytorch_commands.py`, `terraform_commands.py`) related to command dispatch, tutorial advancement, and method signatures.
+    *   Regex and string formatting issues in `src/tutorial_manager.py` were resolved to ensure correct parsing of Terraform configurations.
+    *   The `tf_1_1` tutorial was completely rewritten to provide a logical, step-by-step introduction to the basic Terraform workflow (`init`, `plan`, `apply`, `status`), addressing previous inconsistencies.
+
+*   **Robust Automated Testing Framework**:
+    *   A new automated testing framework was implemented using `pytest`. This framework goes beyond simple completability checks, performing detailed step-by-step verification of both the internal application state and the console output for each tutorial.
+    *   `pytest` was added to `requirements.txt`.
+    *   A rigorous test (`tests/test_tutorials.py`) was developed for the `tf_1_1` tutorial, serving as a high-quality template for future tutorial tests.
+
+*   **Structured Documentation References**:
+    *   A new system for managing documentation references was introduced to ensure tutorials remain up-to-date and verifiable.
+    *   A central store for documentation links and quotes was created in `src/references.py`.
+    *   All tutorial steps that introduce commands or concepts were refactored to link to this central store using a `reference_id`.
+    *   A new `docs` command was added, allowing users to easily access relevant documentation quotes for the current tutorial step.
+    *   The main application loop (`main.py`) was updated to integrate this new reference system and fix a previous bug with duplicated MCQ logic.
+
+These changes significantly improve the reliability, clarity, and future-proof nature of the AI Ops Simulator Tutorials.
