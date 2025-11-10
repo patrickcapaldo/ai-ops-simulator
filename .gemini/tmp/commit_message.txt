@@ -1,0 +1,31 @@
+feat: Implement structured documentation references and update tutorials
+
+This commit introduces a new system for managing documentation references,
+refactors all tutorials to use this system, and updates the README.md
+to reflect these changes and other recent improvements.
+
+Key changes include:
+- **Structured Documentation References**:
+  - Created `src/references.py` to centralize documentation URLs and quotes.
+  - Refactored all tutorial steps across Terraform, Kubernetes, Kubeflow, ONNX,
+    JAX, CUDA, and Prometheus to use `reference_id` instead of ad-hoc `doc_link`
+    and `doc_quote` fields.
+  - Added a `DocsCommand` to allow users to view documentation quotes for the
+    current tutorial step.
+- **Tutorial Review and Fixes**:
+  - Addressed logical flow and command usage in various tutorials.
+  - Fixed several bugs in command handlers and tutorial logic (e.g., subcommand
+    dispatch, tutorial advancement, method signatures).
+  - Resolved regex and indentation issues in `src/tutorial_manager.py`.
+  - Rewrote the `tf_1_1` tutorial for clarity and consistency.
+- **Automated Testing Framework**:
+  - Implemented a robust `pytest`-based framework for step-by-step tutorial
+    verification (internal state and console output).
+  - Added `pytest` to `requirements.txt`.
+  - Developed a comprehensive test for `tf_1_1` as a template.
+- **README.md Update**:
+  - Updated "Requirements" to include `pytest`.
+  - Updated "Features" to describe the new structured documentation system.
+  - Updated "How to Use" to mention the `docs` command.
+  - Added a new "Automated Testing" section.
+  - Added a "Summary of Recent Work" section detailing these improvements.
