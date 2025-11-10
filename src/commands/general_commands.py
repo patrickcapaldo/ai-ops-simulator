@@ -1,9 +1,9 @@
 # src/commands/general_commands.py
 
-from rich.console import Console
-from rich.table import Table
+from rich.panel import Panel
 import os
 from .base_command import BaseCommand
+from src.references import REFERENCES
 
 console = Console()
 
@@ -55,3 +55,31 @@ class ExitCommand(BaseCommand):
 
     def execute(self, *args):
         raise SystemExit
+
+class DocsCommand(BaseCommand):
+    def __init__(self, tutorial_manager):
+        super().__init__("docs", "Show documentation for the current tutorial step")
+        self.tutorial_manager = tutorial_manager
+
+    def execute(self, *args):
+        if not self.tutorial_manager.active_tutorial:
+            console.print("[bold yellow]No active tutorial. No docs to show.[/bold yellow]")
+            return
+
+        step = self.tutorial_manager.active_tutorial["steps"][self.tutorial_manager.tutorial_step]
+        ref_id = step.get("reference_id")
+
+        if not ref_id:
+            console.print("[bold yellow]No documentation reference for this step.[/bold yellow]")
+            return
+
+        reference = REFERENCES.get(ref_id)
+        if not reference:
+            console.print(f"[bold red]Error: Reference '{ref_id}' not found.[/bold red]")
+            return
+
+        quote = reference.get('quote')
+        if quote:
+            console.print(Panel(quote, title="Documentation", border_style="green", expand=False))
+        else:
+            console.print("[bold yellow]No quote available for this reference.[/bold yellow]")

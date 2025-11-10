@@ -15,6 +15,7 @@ from prompt_toolkit.history import InMemoryHistory
 from src.commands.base_command import CommandExecutor, BaseCommand
 from src.commands import get_command_handlers
 from src.tutorial_manager import TutorialManager
+from src.references import REFERENCES
 
 console = Console()
 
@@ -36,30 +37,7 @@ def main():
                 prompt_parts = [('bold cyan', f'\n({tutorial_id}) '), ('', 'Enter command: ')]
                 step_data = tutorial_manager.active_tutorial["steps"][tutorial_manager.tutorial_step]
 
-                if step_data.get("type") == "mcq":
-                    console.print(f"\n[bold cyan]QUESTION:[/bold cyan] {step_data['text']}")
-                    for answer in step_data['answers']:
-                        console.print(answer)
-                    
-                    answer_input = prompt("Enter your answer (a, b, c, etc.): ").strip().lower()
-                    if answer_input == step_data['correct_answer']:
-                        console.print("[bold green]Correct![/bold green]")
-                        tutorial_manager.advance_tutorial()
-                    else:
-                        console.print("[bold red]Incorrect. Try again.[/bold red]")
-                    continue
-
-                prompt_text = step_data["text"]
-                console.print(f"\n[bold cyan]TUTORIAL:[/bold cyan] {prompt_text}")
-                
-                doc_prompt = ""
-                if step_data.get("doc_link"):
-                    doc_prompt += f"[dim]For more info, see:[/dim] [link={step_data['doc_link']}]{step_data['doc_link']}[/link]"
-                if step_data.get("doc_quote"):
-                    doc_prompt += " [dim](Type [bold]docs[/bold] to see a quote)[/dim]"
-                if doc_prompt:
-                    console.print(doc_prompt)
-
+                # Handle MCQs first as they have a different input loop
                 if step_data.get("type") == "mcq":
                     console.print(f"\n[bold cyan]QUESTION:[/bold cyan] {step_data['text']}")
                     for answer in step_data['answers']:
@@ -78,6 +56,19 @@ def main():
                         console.print("[bold red]Incorrect. Try again.[/bold red]")
                     continue
 
+                # Handle regular command steps
+                prompt_text = step_data["text"]
+                console.print(f"\n[bold cyan]TUTORIAL:[/bold cyan] {prompt_text}")
+                
+                # New reference handling logic
+                ref_id = step_data.get("reference_id")
+                if ref_id:
+                    reference = REFERENCES.get(ref_id)
+                    if reference:
+                        doc_prompt = f"[dim]For more info, see:[/dim] [link={reference['url']}]{reference['url']}[/link]"
+                        doc_prompt += " [dim](Type [bold]docs[/bold] to see a quote)[/dim]"
+                        console.print(doc_prompt)
+
                 command_input = prompt(prompt_parts, history=history)
                 if tutorial_manager.check_tutorial_input(command_input):
                     command_executor.execute(command_input)
@@ -89,7 +80,11 @@ def main():
                     else:
                         tutorial_manager.advance_tutorial()
                 else:
-                    console.print("[bold red]That's not the right command. Try following the instructions carefully.[/bold red]")
+                    # Allow 'docs' command even if it's not the expected command
+                    if command_input.strip().lower() == 'docs':
+                        command_executor.execute(command_input)
+                    else:
+                        console.print("[bold red]That's not the right command. Try following the instructions carefully.[/bold red]")
             else:
                 command_input = prompt("\nEnter command: ", history=history)
                 command_executor.execute(command_input)

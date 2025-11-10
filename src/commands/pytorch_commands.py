@@ -25,7 +25,7 @@ class PyTorchCommands(BaseCommand):
             console.print(f"[bold red]Unknown subcommand: {subcommand}[/bold red]")
             self.show_help()
 
-    def _status(self, args):
+    def _status(self, *args):
         """Shows the current state of the cluster."""
         cluster = self.tutorial_manager.get_cluster_status()
         if not cluster:

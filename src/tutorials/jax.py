@@ -18,7 +18,8 @@ TUTORIALS = {
             {
                 "text": "One of the key features of JAX is **Just-In-Time (JIT) compilation**. JAX uses a compiler called XLA (Accelerated Linear Algebra) to compile your Python functions into highly optimized machine code. This can lead to significant speedups, especially for numerical code that has loops.\n\nLet's simulate JIT compiling a function. Type `jax-jit`.",
                 "expected_command": "jax-jit",
-                "trigger": lambda game: game.setup_tutorial_state(jobs=0, nodes=0)
+                "trigger": lambda game: game.setup_tutorial_state(jobs=0, nodes=0),
+                "reference_id": "jax_concept_jit"
             },
             {
                 "type": "mcq",

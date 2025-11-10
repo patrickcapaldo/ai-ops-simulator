@@ -17,7 +17,8 @@ TUTORIALS = {
             },
             {
                 "text": "In CUDA, you write code that runs on both the CPU (the host) and the GPU (the device). The host code is standard C++ code, while the device code is written in a C++-like language with some extensions. The device code is what runs in parallel on the many cores of the GPU.\n\nType `next` to continue.",
-                "expected_command": "next"
+                "expected_command": "next",
+                "reference_id": "cuda_concept_host_device"
             },
             {
                 "type": "mcq",
@@ -43,7 +44,8 @@ TUTORIALS = {
         "steps": [
             {
                 "text": "To compile a CUDA program, you use the NVIDIA CUDA Compiler (nvcc). nvcc is a compiler that can compile both host and device code.\n\nTo compile a CUDA program, you would typically use a command like this:\n\n`nvcc -o my_program my_program.cu`\n\nThis command compiles the file `my_program.cu` and creates an executable file called `my_program`. The `.cu` extension is used for CUDA source files.\n\nType `next` to continue.",
-                "expected_command": "next"
+                "expected_command": "next",
+                "reference_id": "cuda_cmd_nvcc"
             },
             {
                 "text": "Let's simulate compiling and running a simple CUDA program. Type `nvcc -o hello_cuda hello_cuda.cu` to compile the program.",

@@ -154,8 +154,7 @@ scrape_configs:
         self.cluster.clear() # Clear existing nodes
 
         if clear_terraform_config:
-            self.terraform_config = """
-resource "cluster_node" "default" {
+            self.terraform_config = """resource "cluster_node" "default" {
   count           = 1
   cpu             = 8
   gpu             = 2
@@ -313,18 +312,18 @@ resource "cluster_node" "default" {
 
     def terraform_plan(self) -> str:
         """Generates a plan for provisioning resources from the mock config."""
-        match = re.search(r'count = (\d+)', self.terraform_config)
+        match = re.search(r'count\s*=\s*(\d+)', self.terraform_config)
         count = int(match.group(1)) if match else 0
         self.terraform_plan_preview = f"Terraform will create {count} new nodes."
         return self.terraform_plan_preview
 
     def terraform_apply(self, target: Optional[str] = None) -> str:
         """Applies the terraform plan to provision new nodes."""
-        match_count = re.search(r'count = (\d+)', self.terraform_config)
-        match_cpu = re.search(r'cpu = (\d+)', self.terraform_config)
-        match_gpu = re.search(r'gpu = (\d+)', self.terraform_config)
-        match_ram = re.search(r'ram = (\d+)', self.terraform_config)
-        match_version = re.search(r'pytorch_version = "([\d.]+)"', self.terraform_config)
+        match_count = re.search(r'count\s*=\s*(\d+)', self.terraform_config)
+        match_cpu = re.search(r'cpu\s*=\s*(\d+)', self.terraform_config)
+        match_gpu = re.search(r'gpu\s*=\s*(\d+)', self.terraform_config)
+        match_ram = re.search(r'ram\s*=\s*(\d+)', self.terraform_config)
+        match_version = re.search(r'pytorch_version\s*=\s*"([\d.]+)"', self.terraform_config)
 
         if not all([match_count, match_cpu, match_gpu, match_ram, match_version]):
             return "Error parsing Terraform config."

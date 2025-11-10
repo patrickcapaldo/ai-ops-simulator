@@ -14,17 +14,14 @@ class TerraformCommands(BaseCommand):
         self.add_subcommand("edit-terraform-config", "Allows direct editing of the mock Terraform configuration.", self._edit_terraform_config)
 
     def execute(self, *args):
-        if not args:
-            self.show_help()
-            return
-
-        subcommand = args[0]
-        if subcommand in self.subcommands:
-            handler = self.subcommands[subcommand]["handler"]
+        # This command handler is for 'terraform', but also has 'edit-terraform-config'
+        # The CommandExecutor fallback will call this with the subcommand as the first arg.
+        if args and args[0] in self.subcommands:
+            handler = self.subcommands[args[0]]["handler"]
             handler(*args[1:])
         else:
-            console.print(f"[bold red]Unknown subcommand: {subcommand}[/bold red]")
-            self.show_help()
+            # Default to the _terraform handler, assuming the args are for it
+            self._terraform(args)
 
     def _terraform(self, args):
         """Handles terraform commands (plan, apply, destroy, show, import)."""

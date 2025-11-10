@@ -21,7 +21,8 @@ TUTORIALS = {
             },
             {
                 "text": "This configuration file tells Prometheus to scrape a single target, the Prometheus server itself. The `scrape_interval` is set to 15 seconds, which means that Prometheus will scrape the target every 15 seconds.\n\nType `next` to continue.",
-                "expected_command": "next"
+                "expected_command": "next",
+                "reference_id": "prometheus_config_scrape_interval"
             },
             {
                 "type": "mcq",
@@ -47,7 +48,8 @@ TUTORIALS = {
         "steps": [
             {
                 "text": "Prometheus scrapes metrics from instrumentalized jobs, either directly or via an intermediary push gateway for short-lived jobs. It stores all scraped samples locally and runs rules over this data to either aggregate and record new time series from existing data or generate alerts.\n\nSometimes it is not feasible to instrument a given system with Prometheus metrics directly. This is where exporters come in. Exporters are helper services that can take data from other systems and export it in a format that Prometheus can understand.\n\nType `next` to continue.",
-                "expected_command": "next"
+                "expected_command": "next",
+                "reference_id": "prometheus_concept_exporters"
             },
             {
                 "text": "In this tutorial, we will use the Node Exporter to expose metrics from our local machine. The Node Exporter is a popular exporter that provides a wide range of system-level metrics.\n\nLet's add the Node Exporter to our Prometheus configuration file. Type `edit-prometheus-config` to open the configuration file.",

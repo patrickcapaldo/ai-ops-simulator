@@ -1,7 +1,7 @@
 
 # src/commands/__init__.py
 
-from .general_commands import GeneralCommands, ExitCommand, HelpCommand
+from .general_commands import GeneralCommands, ExitCommand, HelpCommand, DocsCommand
 from .tutorial_commands import TutorialCommands, NextCommand
 from .job_commands import JobCommands
 from .terraform_commands import TerraformCommands
@@ -18,6 +18,7 @@ def get_command_handlers(tutorial_manager, command_executor):
         GeneralCommands(tutorial_manager),
         ExitCommand(tutorial_manager),
         HelpCommand(tutorial_manager, command_executor),
+        DocsCommand(tutorial_manager),
         TutorialCommands(tutorial_manager),
         NextCommand(tutorial_manager),
         JobCommands(tutorial_manager),

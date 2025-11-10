@@ -48,8 +48,7 @@ game.create_job_trigger( JobType.PYTORCH_TRAINING, {"cpu": 4, "gpu": 1, "ram": 1
                 "text": "The training job is complete. Now, we can convert it to a more efficient ONNX model.\nType `convert-onnx <completed_job_id>`.",
                 "expected_command": "convert-onnx",
                 "is_dynamic": True,
-                "doc_link": "https://pytorch.org/docs/stable/onnx.html",
-                "doc_quote": "PyTorch models can be converted to the ONNX format using the `torch.onnx.export()` function."
+                "reference_id": "onnx_concept_pytorch"
             },
             {
                 "text": "Excellent! A new, optimized ONNX job has been created with lower resource requirements.\nCheck the job queue to see it. Type `ls-jobs`.",
@@ -70,7 +69,8 @@ game.create_job_trigger( JobType.PYTORCH_TRAINING, {"cpu": 4, "gpu": 1, "ram": 1
                 ],
                 "correct_answer": "b",
                 "final_step": True,
-                "final_message": "You should observe that the ONNX job has significantly lower resource requirements, demonstrating the benefits of model optimization.\nThis concludes the ONNX tutorial."
+                "final_message": "You should observe that the ONNX job has significantly lower resource requirements, demonstrating the benefits of model optimization.\nThis concludes the ONNX tutorial.",
+                "reference_id": "onnx_concept_overview"
             }
         ]
     },
@@ -93,7 +93,7 @@ game.create_job_trigger( JobType.ONNX_INFERENCE, {"cpu": 2, "gpu": 0, "ram": 8},
                 "text": "Now, submit the ONNX job to `node-0`. Type `submit <onnx_job_id> node-0`.",
                 "expected_command": "submit",
                 "is_dynamic": True,
-                "doc_quote": "Submitting an ONNX job involves assigning the optimized model to a compatible node for efficient inference, leveraging its reduced resource footprint."
+                "reference_id": "onnx_concept_overview" # Reusing the overview for general ONNX job submission context
             },
             {
                 "type": "mcq",

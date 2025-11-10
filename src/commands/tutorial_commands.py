@@ -106,4 +106,7 @@ class NextCommand(BaseCommand):
         self.tutorial_manager = tutorial_manager
 
     def execute(self, *args):
-        self.tutorial_manager.advance_tutorial()
+        # This command intentionally does nothing.
+        # The main loop handles advancing the tutorial.
+        # This command simply needs to exist to be validated.
+        pass

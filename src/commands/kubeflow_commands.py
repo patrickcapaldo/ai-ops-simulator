@@ -38,7 +38,7 @@ class KubeflowCommands(BaseCommand):
 
     def _kfp(self, args):
         """Simulates kfp commands."""
-        if not args or args[0] != "run":
+        if len(args) < 2 or args[0] != "run":
             console.print("[bold red]Usage: kfp run <submit|list> [args][/bold red]")
             return
         

@@ -28,6 +28,11 @@ class CommandExecutor:
         if command in self.commands:
             self.commands[command].execute(*args)
         else:
+            # Fallback for subcommands that can be run as top-level commands
+            for cmd_handler in self.commands.values():
+                if command in cmd_handler.subcommands:
+                    cmd_handler.execute(command, *args)
+                    return
             console.print(f"[bold red]Unknown command: '{command}'[/bold red]")
 
 class BaseCommand:

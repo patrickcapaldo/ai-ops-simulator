@@ -18,11 +18,13 @@ TUTORIALS = {
             {
                 "text": "The smallest and simplest unit in the Kubernetes object model that you create or deploy is a **Pod**. A Pod represents a single instance of a running process in your cluster and can contain one or more containers.\n\nWe will now deploy a simple pod. In a real environment, you would define the pod in a YAML file. For this simulation, we'll use a simplified command.\n\nType `kubectl apply -f my-pod.yaml` to simulate deploying a Pod.",
                 "expected_command": "kubectl apply -f my-pod.yaml",
-                "trigger": "lambda game: game.setup_tutorial_state(jobs=0, nodes=0)"
+                "trigger": "lambda game: game.setup_tutorial_state(jobs=0, nodes=0)",
+                "reference_id": "k8s_cmd_apply"
             },
             {
                 "text": "Great! You've simulated deploying a Pod. To see the status of your pods, you can use the `get pods` command.\n\nType `kubectl get pods` to see your newly created pod.",
-                "expected_command": "kubectl get pods"
+                "expected_command": "kubectl get pods",
+                "reference_id": "k8s_cmd_get"
             },
             {
                 "type": "mcq",
@@ -33,7 +35,9 @@ TUTORIALS = {
                     "c) A Service"
                 ],
                 "correct_answer": "b",
-                                    "final_step": True,                "final_message": "You have successfully deployed a pod and understand the basic concepts of Kubernetes!"
+                "final_step": True,
+                "final_message": "You have successfully deployed a pod and understand the basic concepts of Kubernetes!",
+                "reference_id": "k8s_concept_pod"
             }
         ]
     }
